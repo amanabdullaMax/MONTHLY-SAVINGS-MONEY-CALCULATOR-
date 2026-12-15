@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Monthly Savings Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4ef;
+      margin: 0;
+      padding: 25px 12px;
+    }
+
+    .calculator {
+      max-width: 350px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #28613d;
+    }
+
+    label {
+      display: block;
+      margin-top: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-top: 18px;
+      border: 0;
+      background: #28613d;
+      color: white;
+      cursor: pointer;
+    }
+
+    #answer {
+      margin-top: 18px;
+      padding: 10px;
+      background: #f0f5ef;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Monthly Savings</h2>
+
+    <label>Monthly Income (₹)</label>
+    <input type="number" id="income" placeholder="Enter income">
+
+    <label>Food Expenses (₹)</label>
+    <input type="number" id="food" placeholder="Enter amount">
+
+    <label>Travel Expenses (₹)</label>
+    <input type="number" id="travel" placeholder="Enter amount">
+
+    <label>Other Expenses (₹)</label>
+    <input type="number" id="other" placeholder="Enter amount">
+
+    <button onclick="calculate()">Calculate</button>
+    <button onclick="clearAll()">Clear</button>
+
+    <div id="answer"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      var income = Number(document.getElementById("income").value);
+      var food = Number(document.getElementById("food").value);
+      var travel = Number(document.getElementById("travel").value);
+      var other = Number(document.getElementById("other").value);
+
+      if (income <= 0 || food < 0 || travel < 0 || other < 0) {
+        alert("Please enter valid amounts.");
+        return;
+      }
+
+      var total = food + travel + other;
+      var balance = income - total;
+      var answer = document.getElementById("answer");
+
+      answer.style.display = "block";
+
+      if (balance >= 0) {
+        answer.innerHTML =
+          "Income: ₹" + income +
+          "<br>Expenses: ₹" + total +
+          "<br>Money Saved: ₹" + balance;
+      } else {
+        answer.innerHTML =
+          "Income: ₹" + income +
+          "<br>Expenses: ₹" + total +
+          "<br>Extra Spending: ₹" + Math.abs(balance);
+      }
+    }
+
+    function clearAll() {
+      document.getElementById("income").value = "";
+      document.getElementById("food").value = "";
+      document.getElementById("travel").value = "";
+      document.getElementById("other").value = "";
+      document.getElementById("answer").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
