@@ -28,8 +28,6 @@ It took me around **2.5 hours** just to build, spot all these typos, and finally
 
  Screenshots
 
- Extra spending
-![Extra spending screenshot](Screenshot_2026-12-16-18-11-01-144.jpeg)
-
-Money saved
-![Money saved screenshot](Screenshot_2026-12-16-19-58-45-453.jpeg)
+ 
+(Screenshot_2026-12-16-18-11-01-144.jpeg)
+(Screenshot_2026-12-16-19-58-45-453.jpeg)
